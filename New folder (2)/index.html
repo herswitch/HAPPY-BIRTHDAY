@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Malak ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* Main settings - romantic pink */
+        :root {
+            --baby-pink: #ffe6f2;
+            --dark-pink: #ff85b8;
+            --light-pink: #fff0f7;
+            --red-heart: #ff4d88;
+            --blue-heart: #99ccff;
+            --paper-line: #e6e6e6;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--baby-pink);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Watermark name in background */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-10deg);
+            font-size: 8em;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        /* Container for content */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        /* Title with big heart */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            color: var(--dark-pink);
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .title-heart {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        /* Corner photos */
+        .corner-photo {
+            position: fixed;
+            width: 200px;
+            z-index: 1;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            transform: rotate(var(--rotation)) perspective(500px) rotateX(var(--bend-x)) rotateY(var(--bend-y));
+            transition: transform 0.3s ease;
+        }
+        
+        .corner-photo:hover {
+            transform: rotate(var(--rotation)) perspective(500px) rotateX(var(--bend-x)) rotateY(var(--bend-y)) scale(1.05);
+            z-index: 10;
+        }
+        
+        .top-left-photo {
+            top: 20px;
+            left: 20px;
+            --rotation: -5deg;
+            --bend-x: 2deg;
+            --bend-y: -3deg;
+        }
+        
+        .top-right-photo {
+            top: 20px;
+            right: 20px;
+            --rotation: 5deg;
+            --bend-x: -2deg;
+            --bend-y: 3deg;
+        }
+        
+        .bottom-left-photo {
+            bottom: 20px;
+            left: 20px;
+            --rotation: 3deg;
+            --bend-x: 1deg;
+            --bend-y: -2deg;
+        }
+        
+        .bottom-right-photo {
+            bottom: 20px;
+            right: 20px;
+            --rotation: -3deg;
+            --bend-x: -1deg;
+            --bend-y: 2deg;
+        }
+        
+        .corner-photo img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        
+        /* Floating hearts around photos */
+        .floating-heart {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            opacity: 0;
+            animation: floatIn 4s ease-in-out infinite;
+            animation-delay: var(--delay);
+            z-index: 2;
+        }
+        
+        @keyframes floatIn {
+            0%, 100% { opacity: 0; transform: translate(0, 0); }
+            20% { opacity: 0.8; }
+            50% { opacity: 1; transform: translate(var(--move-x), var(--move-y)); }
+            80% { opacity: 0.8; }
+        }
+        
+        /* Button to reveal message */
+        .reveal-btn {
+            background: linear-gradient(135deg, var(--dark-pink), #ff66a3);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .reveal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        /* Ultra-crunchy lined paper message */
+        .message-container {
+            display: none;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.1),
+                inset 0 0 10px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 2;
+            background-image: 
+                /* Crinkled paper texture */
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="5" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.05 0"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.4"/></svg>'),
+                /* Blue margin line */
+                linear-gradient(to right, #f0f8ff 0%, #f0f8ff 4%, transparent 4.5%),
+                /* Notebook lines */
+                linear-gradient(to bottom, transparent 95%, var(--paper-line) 100%);
+            background-size: auto, 100% 100%, 100% 30px;
+            background-repeat: repeat, no-repeat, repeat;
+            line-height: 30px;
+            text-align: left;
+            font-size: 1.1em;
+            color: #333;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .message-container.show {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Music player */
+        .music-note {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--dark-pink);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            z-index: 10;
+            cursor: pointer;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5em;
+            }
+            
+            .watermark {
+                font-size: 5em;
+            }
+            
+            .message-container {
+                padding: 30px 20px;
+                margin: 20px 10px;
+                background-size: auto, 100% 100%, 100% 28px;
+                line-height: 28px;
+            }
+            
+            .corner-photo {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Watermark name in background -->
+    <div class="watermark">Malak</div>
+    
+    <!-- Corner photos -->
+    <div class="corner-photo top-left-photo" id="photo1">
+        <img src="photo1.jpg" alt="Malak">
+    </div>
+    
+    <div class="corner-photo top-right-photo" id="photo2">
+        <img src="photo2.jpg" alt="Malak">
+    </div>
+    
+    <div class="corner-photo bottom-left-photo" id="photo3">
+        <img src="photo3.jpg" alt="Malak">
+    </div>
+    
+    <div class="corner-photo bottom-right-photo" id="photo4">
+        <img src="photo4.jpg" alt="Malak">
+    </div>
+    
+    <div class="container">
+        <!-- Title with big heart -->
+        <h1 class="title">HAPPY BRITDAY MY PRINCESSSS 
+            <svg class="title-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="var(--red-heart)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </h1>
+        
+        <!-- Button to reveal message -->
+        <button class="reveal-btn" id="revealBtn">Click for My Message to You</button>
+        
+        <!-- Lined paper message -->
+        <div class="message-container" id="messageContainer">
+            <p>
+                My dearest MALAKINOUUUUUUUUUUUU,<br><br>
+
+                HAPPY BIRTHDAY DEAAR!!! I LOVE YOU SO MUCH, happy 16th baby this year was the best year of my life because of you. I know alot happened this year but you always showed how strong you are each time and im so proud of you for everything you have done so far my darling. You are literally my light and joy, my happiness and pleasure, my guiding light through this lightless world, from the moment i met you my life has completly changed to the better. You make me feel loved and cared for and my life has never been better all because of a single person, and i want you to know how much you mean to me.<br><br>
+
+                On this special day my princess, i want you to know that youre not just the woman i truly love and adore from all of my heart, but youre also my bestfriend that i can trust with anything and hangout with for the rest of my life and my soulmate that my heart was yearning for, your laughter is music to my ears and your voice is the sweetest melody that someone can hear. I truly cannot find words to this describe how much you mean to me, you are the sun that shines when im at my lowest, the youtube to my food, the spotify to my sleepless nights and the brightest star to my starless night, i have never met someone as beautiful and as gorgeous as you, as kind as you and as sweet and lovely and im sure i will never. i love you so much darling and i am so glad we worked out and made it regardless of the distance and we will continue to make it until we get married elerlerlelelre.<br><br>
+
+                I cannot wait to creat more memories with you and share every moment, be it sad or happy, with you my darling and to get to keep on loving you until my last breath because to me loving you is the blessing that i have been given. Kanmut elik aro7i kan7ma9 elik a7yati kantsta elk azwina diali and i will keep on obsessing over you for eternity for that my love for you is endless and will forever be present regardless of whatever time brings, whatever hardships we face and problems and arguments, you will always be my baby and i will never give up on my sweetheart. May this year bring you all the happiness and success you deserve and whatever you wish, youre the most amazing person in my life and im most grateful that you chose me to be part of your daily life.<br><br>
+
+                Forever yours and truly yours my princess,<br>
+                Nizar
+            </p>
+        </div>
+        
+        <!-- Music player -->
+        <div class="music-note" id="musicToggle">♪</div>
+        <audio id="birthdayAudio" loop>
+            <!-- Add your audio file here -->
+            <source src="birthday-song.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script>
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('birthdayAudio');
+            const musicToggle = document.getElementById('musicToggle');
+            let audioPlaying = false;
+            
+            // Add floating hearts around each photo
+            const photos = ['photo1', 'photo2', 'photo3', 'photo4'];
+            
+            photos.forEach(photoId => {
+                const photo = document.getElementById(photoId);
+                
+                // Add 5 floating hearts around each photo
+                for (let i = 0; i < 5; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.style.setProperty('--delay', `${Math.random() * 2}s`);
+                    heart.style.setProperty('--move-x', `${-30 + Math.random() * 60}px`);
+                    heart.style.setProperty('--move-y', `${-30 + Math.random() * 60}px`);
+                    heart.style.left = `${50 + (Math.random() * 30 - 15)}%`;
+                    heart.style.top = `${50 + (Math.random() * 30 - 15)}%`;
+                    
+                    heart.innerHTML = `
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="${i % 2 ? 'var(--blue-heart)' : 'var(--red-heart)'}" 
+                                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    `;
+                    
+                    photo.appendChild(heart);
+                }
+            });
+            
+            // Set up reveal button
+            document.getElementById('revealBtn').addEventListener('click', function() {
+                document.getElementById('messageContainer').classList.add('show');
+                this.style.display = 'none';
+                
+                // Start playing music when message is revealed
+                audio.play().then(() => {
+                    audioPlaying = true;
+                    musicToggle.style.display = 'flex';
+                }).catch(e => {
+                    console.log("Autoplay was prevented:", e);
+                    musicToggle.style.display = 'flex';
+                    musicToggle.textContent = '▶';
+                });
+            });
+            
+            // Music toggle button
+            musicToggle.addEventListener('click', function() {
+                if (audioPlaying) {
+                    audio.pause();
+                    audioPlaying = false;
+                    this.textContent = '▶';
+                } else {
+                    audio.play().then(() => {
+                        audioPlaying = true;
+                        this.textContent = '♪';
+                    });
+                }
+            });
+            
+            // Try to autoplay music immediately (may be blocked by browser)
+            audio.play().then(() => {
+                audioPlaying = true;
+            }).catch(e => {
+                console.log("Initial autoplay was prevented - will try again after user interaction");
+            });
+        });
+    </script>
+</body>
+</html>
